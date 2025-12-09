@@ -1,0 +1,13 @@
+dicionario = TabelaHash()
+
+dicionario.inserir("dog", "cachorro")
+dicionario.inserir("cat", "gato")
+dicionario.inserir("book", "livro")
+dicionario.inserir("house", "casa")
+dicionario.inserir("computer", "computador")
+dicionario.inserir("phone", "telefone")
+
+dicionario.imprimir()
+
+print(dicionario.buscar("dog"))      # "cachorro"
+print(dicionario.buscar("computer")) # "computador"
