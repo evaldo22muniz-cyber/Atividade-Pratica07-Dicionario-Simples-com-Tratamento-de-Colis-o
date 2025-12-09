@@ -1,0 +1,2 @@
+def hash_func(word):
+    return len(word) % 5
