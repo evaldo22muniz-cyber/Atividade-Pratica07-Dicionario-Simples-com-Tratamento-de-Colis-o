@@ -1,0 +1,28 @@
+class TabelaHash:
+    def __init__(self):
+        self.tamanho = 5
+        self.tabela = [[] for _ in range(self.tamanho)]  # listas para encadeamento
+
+    def hash_func(self, palavra):
+        return len(palavra) % 5
+
+    def inserir(self, ingles, portugues):
+        indice = self.hash_func(ingles)
+        # Verifica se a palavra já existe e atualiza
+        for i, (eng, port) in enumerate(self.tabela[indice]):
+            if eng == ingles:
+                self.tabela[indice][i] = (ingles, portugues)
+                return
+        # Se não existe, insere no encadeamento
+        self.tabela[indice].append((ingles, portugues))
+
+    def buscar(self, ingles):
+        indice = self.hash_func(ingles)
+        for eng, port in self.tabela[indice]:
+            if eng == ingles:
+                return port
+        return None
+
+    def imprimir(self):
+        for i in range(self.tamanho):
+            print(f"{i}: {self.tabela[i]}")
